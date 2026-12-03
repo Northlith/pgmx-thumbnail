@@ -1,0 +1,4 @@
+LIBRARY PgmxThumbnail
+EXPORTS
+ DllGetClassObject PRIVATE
+ DllCanUnloadNow PRIVATE
