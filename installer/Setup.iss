@@ -20,11 +20,11 @@ CloseApplications=yes
 Source: "..\build\Release\PgmxThumbnail.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace uninsrestartdelete
 
 [Registry]
-Root: HKLM64; Subkey: "SOFTWARE\Classes\CLSID\{8C3D6C77-939B-45DA-A19A-568C387D11E2}"; ValueType: string; ValueData: "PGMX Thumbnail Provider"; Flags: uninsdeletekey
-Root: HKLM64; Subkey: "SOFTWARE\Classes\CLSID\{8C3D6C77-939B-45DA-A19A-568C387D11E2}\InprocServer32"; ValueType: string; ValueData: "{app}\PgmxThumbnail.dll"
-Root: HKLM64; Subkey: "SOFTWARE\Classes\CLSID\{8C3D6C77-939B-45DA-A19A-568C387D11E2}\InprocServer32"; ValueName: "ThreadingModel"; ValueType: string; ValueData: "Apartment"
-Root: HKLM64; Subkey: "SOFTWARE\Classes\.pgmx\ShellEx\{E357FCCD-A995-4576-B01F-234630154E96}"; ValueType: string; ValueData: "{8C3D6C77-939B-45DA-A19A-568C387D11E2}"
-Root: HKLM64; Subkey: "SOFTWARE\Classes\SystemFileAssociations\.pgmx\ShellEx\{E357FCCD-A995-4576-B01F-234630154E96}"; ValueType: string; ValueData: "{8C3D6C77-939B-45DA-A19A-568C387D11E2}"
+Root: HKLM64; Subkey: "SOFTWARE\Classes\CLSID\{{8C3D6C77-939B-45DA-A19A-568C387D11E2}"; ValueType: string; ValueData: "PGMX Thumbnail Provider"; Flags: uninsdeletekey
+Root: HKLM64; Subkey: "SOFTWARE\Classes\CLSID\{{8C3D6C77-939B-45DA-A19A-568C387D11E2}\InprocServer32"; ValueType: string; ValueData: "{app}\PgmxThumbnail.dll"
+Root: HKLM64; Subkey: "SOFTWARE\Classes\CLSID\{{8C3D6C77-939B-45DA-A19A-568C387D11E2}\InprocServer32"; ValueName: "ThreadingModel"; ValueType: string; ValueData: "Apartment"
+Root: HKLM64; Subkey: "SOFTWARE\Classes\.pgmx\ShellEx\{{E357FCCD-A995-4576-B01F-234630154E96}"; ValueType: string; ValueData: "{{8C3D6C77-939B-45DA-A19A-568C387D11E2}"
+Root: HKLM64; Subkey: "SOFTWARE\Classes\SystemFileAssociations\.pgmx\ShellEx\{{E357FCCD-A995-4576-B01F-234630154E96}"; ValueType: string; ValueData: "{{8C3D6C77-939B-45DA-A19A-568C387D11E2}"
 
 [Code]
 const
