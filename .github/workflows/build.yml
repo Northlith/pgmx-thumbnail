@@ -1,7 +1,13 @@
 name: Build Windows x64
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: pgmx-release
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: windows-2022
@@ -12,9 +18,29 @@ jobs:
       - name: Package
         shell: pwsh
         run: |
-          New-Item -ItemType Directory package
+          New-Item -ItemType Directory -Force package
           Copy-Item build/Release/PgmxThumbnail.dll, Install.ps1, Uninstall.ps1, README.md package
+      - name: Compile Setup.exe
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          & $iscc installer/Setup.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:
           name: PGMX-Thumbnail-Windows-x64
           path: package/
+      - name: Publish initial release
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0.0 --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          gh release create v1.0.0 package/PGMX-Thumbnail-Setup.exe --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "PGMX Thumbnail Provider v1.0.0" --notes "Windows x64 Explorer thumbnails for PGMX files. Install using the unsigned Setup.exe. Administrator rights required. Restart Windows if upgrading from an earlier script-based installation."
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
