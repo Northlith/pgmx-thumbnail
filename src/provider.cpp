@@ -39,7 +39,7 @@ static bool preview(IStream* s, Bytes& out) {
         auto h=&cd[i]; auto flags=u16(h+8), method=u16(h+10), nameLen=u16(h+28);
         if(u32(h)!=0x02014b50) return false;
         size_t next=i+46+nameLen+u16(h+30)+u16(h+32); if(next>cd.size()) return false;
-        if(nameLen==12 && _strnicmp(reinterpret_cast<const char*>(h+46),"Progetto.bmp",12)==0) {
+        if(nameLen>4 && _strnicmp(reinterpret_cast<const char*>(h+46+nameLen-4),".bmp",4)==0) {
             uint32_t packed=u32(h+20), raw=u32(h+24), off=u32(h+42);
             if((flags&1)||u16(h+34)||!raw||!packed||raw>32*1024*1024||packed>32*1024*1024) return false;
             unsigned char local[30]; if(uint64_t(off)+30>size || !readAt(s,off,local,30)||u32(local)!=0x04034b50) return false;
